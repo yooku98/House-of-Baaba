@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of Baaba - Bespoke Fashion in Accra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0A0A0A;
+            --gold: #C9A961;
+            --cream: #F8F6F3;
+            --gray: #6B6B6B;
+            --lightgray: #E5E5E5;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--cream);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 25px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                linear-gradient(135deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.7)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%230A0A0A" width="1200" height="800"/><path d="M 0,400 Q 300,300 600,400 T 1200,400" stroke="%23C9A961" stroke-width="2" fill="none" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(201, 169, 97, 0.1);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            animation: pulse-border 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(0.8); 
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.2); 
+                opacity: 0.1;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            color: white;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 90px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            color: var(--cream);
+            animation: fadeInScale 1.5s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 60px;
+            font-weight: 300;
+            animation: fadeInScale 1.5s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 1.5s ease-out 0.6s both;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--black);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 150px 80px;
+            background: var(--cream);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--black);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 16px;
+            margin-bottom: 80px;
+            letter-spacing: 1px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid var(--lightgray);
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--black), var(--gold));
+            transition: height 0.4s ease;
+            opacity: 0.03;
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 60px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        .service-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 150px 80px;
+            background: var(--black);
+            color: white;
+        }
+
+        .portfolio .section-title {
+            color: var(--cream);
+        }
+
+        .portfolio .section-subtitle {
+            color: var(--gold);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            height: 450px;
+            background: linear-gradient(135deg, #C9A961, #F8F6F3);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .portfolio-item::before {
+            content: attr(data-category);
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            z-index: 2;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 40%, transparent 60%, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover::before {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-item:hover::after {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        /* About Section */
+        .about {
+            padding: 150px 80px;
+            background: var(--cream);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 600px;
+            background: linear-gradient(135deg, var(--black), var(--gold));
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '✂️';
+            position: absolute;
+            font-size: 150px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.2;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 54px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: var(--black);
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            border: 1px solid var(--lightgray);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 150px 80px;
+            background: var(--black);
+            color: white;
+            text-align: center;
+        }
+
+        .contact .section-title {
+            color: var(--cream);
+        }
+
+        .contact .section-subtitle {
+            color: var(--gold);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 80px;
+        }
+
+        .contact-item {
+            padding: 40px;
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .contact-item-icon {
+            font-size: 50px;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .contact-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .contact-item a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: #000000;
+            padding: 50px 80px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 20px 40px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-menu {
+                gap: 30px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 60px;
+            }
+
+            .hero-subtitle {
+                font-size: 14px;
+                letter-spacing: 4px;
+            }
+
+            .services, .portfolio, .about, .contact {
+                padding: 100px 40px;
+            }
+
+            .section-title {
+                font-size: 48px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">ELEGANCE ATELIER</div>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">ELEGANCE<br>ATELIER</h1>
+            <p class="hero-subtitle">Bespoke Fashion</p>
+            <a href="#contact" class="cta-button">Book Consultation</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Crafting perfection, one stitch at a time</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">👔</span>
+                <h3>Custom Tailoring</h3>
+                <p>Bespoke suits, dresses, and formal wear designed to your exact measurements. Perfect fit guaranteed.</p>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-icon">👗</span>
+                <h3>Traditional Wear</h3>
+                <p>Authentic Ghanaian kente, ankara, and traditional styles with contemporary flair for special occasions.</p>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-icon">✨</span>
+                <h3>Bridal & Evening</h3>
+                <p>Exquisite wedding gowns and evening wear that make your special moments unforgettable.</p>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-icon">🎨</span>
+                <h3>Design Consultation</h3>
+                <p>Personal styling sessions to bring your fashion vision to life with expert guidance.</p>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-icon">🔄</span>
+                <h3>Alterations</h3>
+                <p>Professional alterations and repairs to breathe new life into your favorite garments.</p>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-icon">👨‍👩‍👧‍👦</span>
+                <h3>Family Outfits</h3>
+                <p>Coordinated family fashion for events, photoshoots, and celebrations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Our Work</h2>
+        <p class="section-subtitle">Showcasing craftsmanship and elegance</p>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item" data-category="Bridal"></div>
+            <div class="portfolio-item" data-category="Traditional"></div>
+            <div class="portfolio-item" data-category="Custom Suits"></div>
+            <div class="portfolio-item" data-category="Evening Wear"></div>
+            <div class="portfolio-item" data-category="Casual Chic"></div>
+            <div class="portfolio-item" data-category="Corporate"></div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-image"></div>
+        <div class="about-text">
+            <h2>Crafting Excellence Since 2015</h2>
+            <p>
+                Elegance Atelier is Accra's premier destination for bespoke fashion. Our master tailors 
+                combine traditional craftsmanship with modern design to create garments that are as unique 
+                as you are.
+            </p>
+            <p>
+                From your first consultation to the final fitting, we ensure every detail is perfect. 
+                Using only the finest fabrics and materials, we craft pieces that stand the test of time.
+            </p>
+            <p>
+                Whether you need a custom suit for business, a traditional outfit for a celebration, or 
+                a show-stopping gown for your special day, we bring your vision to life.
+            </p>
+            
+            <div class="about-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">9+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Visit our atelier or schedule a consultation</p>
+        
+        <div class="contact-grid">
+            <div class="contact-item">
+                <span class="contact-item-icon">📍</span>
+                <h3>Location</h3>
+                <p>45 Spintex Road<br>East Legon, Accra</p>
+            </div>
+            
+            <div class="contact-item">
+                <span class="contact-item-icon">📱</span>
+                <h3>Phone</h3>
+                <a href="tel:+233240123456">+233 24 012 3456</a>
+                <br><br>
+                <a href="https://wa.me/233240123456">WhatsApp</a>
+            </div>
+            
+            <div class="contact-item">
+                <span class="contact-item-icon">⏰</span>
+                <h3>Hours</h3>
+                <p>Mon-Fri: 9am - 7pm<br>Sat: 10am - 5pm<br>Sun: By Appointment</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Elegance Atelier. All Rights Reserved. | Designed by William Thompson</p>
+    </footer>
+</body>
+</html>
